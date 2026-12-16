@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GKL Chemie NRW – Konstruktionsmodell & Aufgaben-Matrix</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+
+      /* Spalte 1: Fachpraktisch (Smaragd) */
+      --praxis-bg: #ecfdf5;
+      --praxis-border: #10b981;
+      --praxis-head: #047857;
+      --praxis-badge: #d1fae5;
+
+      /* Spalte 2: Hybrid (Indigo) */
+      --hybrid-bg: #eef2ff;
+      --hybrid-border: #6366f1;
+      --hybrid-head: #4338ca;
+      --hybrid-badge: #e0e7ff;
+
+      /* Spalte 3: Vortrag & Fachgespräch (Bernstein) */
+      --vortrag-bg: #fffbeb;
+      --vortrag-border: #f59e0b;
+      --vortrag-head: #b45309;
+      --vortrag-badge: #fef3c7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4338ca;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-primary:hover { background: #1e293b; }
+
+    /* Matrix Wrapper (keeps 2D structure intact) */
+    .matrix-scroll {
+      overflow-x: auto;
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      padding: 16px;
+    }
+
+    table.matrix {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: separate;
+      border-spacing: 12px;
+      table-layout: fixed;
+    }
+
+    table.matrix th.corner {
+      width: 150px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    table.matrix th.col-head {
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      text-align: left;
+      vertical-align: top;
+    }
+    th.col-praxis { background: var(--praxis-head); }
+    th.col-hybrid { background: var(--hybrid-head); }
+    th.col-vortrag { background: var(--vortrag-head); }
+
+    .col-title { font-size: 1rem; font-weight: 700; display: block; }
+    .col-sub { font-size: 0.8rem; opacity: 0.9; font-weight: 400; display: block; margin-top: 2px; }
+
+    table.matrix th.row-head {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .row-title { font-size: 0.95rem; font-weight: 700; color: var(--text); display: block; }
+    .row-sub { font-size: 0.78rem; color: var(--muted); font-weight: 400; display: block; margin-top: 4px; }
+
+    table.matrix td {
+      padding: 0;
+      vertical-align: stretch;
+    }
+
+    .card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 12px;
+      padding: 14px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .card.dimmed { opacity: 0.28; }
+
+    .card.praxis { background: var(--praxis-bg); border-color: var(--praxis-border); }
+    .card.hybrid { background: var(--hybrid-bg); border-color: var(--hybrid-border); }
+    .card.vortrag { background: var(--vortrag-bg); border-color: var(--vortrag-border); }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-jg { background: #fff; color: #0f172a; border: 1px solid rgba(15,23,42,0.15); }
+    .badge-file { background: #0f172a; color: #fff; }
+    .badge-link { background: #0369a1; color: #fff; }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .direct-link {
+      color: #0f172a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .direct-link:hover { color: #4338ca; }
+
+    .footer-note {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border-top: 8px solid #0f172a;
+    }
+    .modal.praxis { border-top-color: var(--praxis-head); }
+    .modal.hybrid { border-top-color: var(--hybrid-head); }
+    .modal.vortrag { border-top-color: var(--vortrag-head); }
+
+    .modal-header {
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-header h2 { margin: 4px 0 0; font-size: 1.3rem; }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .close-btn:hover { background: #e2e8f0; }
+
+    .modal-body { padding: 18px 24px 24px; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) { .detail-grid { grid-template-columns: 1fr; } }
+
+    .detail-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .detail-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+    .detail-box p { margin: 0; font-size: 0.88rem; color: #1e293b; }
+
+    .modal-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      body { background: #fff; }
+      .toolbar, .modal-backdrop { display: none !important; }
+      .matrix-scroll { border: none; box-shadow: none; padding: 0; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="kicker">Fortbildung Chemie · Gymnasiale Oberstufe NRW (KLP ab EF 2027/28)</div>
+        <h1>Konstruktionsmodell: Gleichwertige komplexe Leistungsnachweise (GKL)</h1>
+        <p class="subtitle">Zweidimensionale Aufgaben-Matrix (Format × Öffnungsgrad) · Klick auf eine Kachel öffnet Details & Material-Download / Link.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn active" data-filter="all">Alle (6)</button>
+        <button class="btn" data-filter="file">Eigene Dateien (.docx)</button>
+        <button class="btn" data-filter="link">Standardsicherung NRW ↗</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Übersicht drucken</button>
+      </div>
+    </header>
+
+    <div class="matrix-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th class="corner">
+              <strong>Dimension 2 (↓):</strong><br />Öffnungsgrad<br /><br />
+              <strong>Dimension 1 (→):</strong><br />Format &amp; Praxis
+            </th>
+            <th class="col-head col-praxis">
+              <span class="col-title">1. Fachpraktische Aufgabe</span>
+              <span class="col-sub">Schwerpunkt: Experimentieren, Analytik &amp; Protokoll</span>
+            </th>
+            <th class="col-head col-hybrid">
+              <span class="col-title">2. Hybrid-Format</span>
+              <span class="col-sub">Experiment / Produkt + Vortrag &amp; Fachgespräch</span>
+            </th>
+            <th class="col-head col-vortrag">
+              <span class="col-title">3. Vortrag &amp; Fachgespräch</span>
+              <span class="col-sub">Schwerpunkt: Recherche, Fachvortrag &amp; Dialog</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="row-head">
+              <span class="row-title">Offen</span>
+              <span class="row-sub">Eigenständige Planung, Lösungswege oder Bewertungsmaßstäbe</span>
+            </th>
+            <td id="cell-praxis-offen"></td>
+            <td id="cell-hybrid-offen"></td>
+            <td id="cell-vortrag-offen"></td>
+          </tr>
+          <tr>
+            <th class="row-head">
+              <span class="row-title">Geschlossen</span>
+              <span class="row-sub">Vorgegebener Aufbau, klare Arbeitsanleitung &amp; Fokusfrage</span>
+            </th>
+            <td id="cell-praxis-geschlossen"></td>
+            <td id="cell-hybrid-geschlossen"></td>
+            <td id="cell-vortrag-geschlossen"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-note">
+      <span><strong>Rechtsrahmen (KLP Chemie NRW):</strong> Fachpraktische Aufgabe, Fachvortrag mit Fachgespräch (ggf. angebunden an ein Unterrichtsprodukt) sowie per Fachkonferenzbeschluss geregelte Hybridformate.</span>
+      <span>Tipp: Dateien im Ordner <code>materialien/</code> lassen sich auf GitHub jederzeit frei austauschen.</span>
+    </div>
+  </div>
+
+  <!-- Detail-Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <div>
+          <div id="modalBadges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Schließen">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h4>1. Bezug zum Lehrplan (KLP NRW)</h4>
+            <p id="mLehrplan"></p>
+          </div>
+          <div class="detail-box">
+            <h4>2. Prüfungsaufgabe &amp; Kontext</h4>
+            <p id="mAufgabe"></p>
+          </div>
+          <div class="detail-box">
+            <h4>3. Ablauf &amp; KI-Resilienz</h4>
+            <p id="mAblauf"></p>
+          </div>
+          <div class="detail-box">
+            <h4>4. Bewertung (APO-GOSt)</h4>
+            <p id="mBewertung"></p>
+          </div>
+        </div>
+        <div class="modal-cta">
+          <span id="mSourceHint" style="font-size:0.84rem; color:#475569;"></span>
+          <a id="mActionBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Material öffnen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ZENTRALE KONFIGURATION: Hier einfach Dateinamen oder Links austauschen!
+    // =========================================================================
+    const AUFGABEN = [
+      {
+        id: "praxis-offen",
+        spalte: "praxis",
+        zeile: "offen",
+        jg: "EF / Q1",
+        quelleTyp: "file", // "file" = eigene Datei im Ordner materialien/, "link" = externer Link
+        url: "./materialien/GKL_EF_Rohstoffpruefung_Kosmetik.docx",
+        actionLabel: "⬇️ Aufgabenpaket (.docx) herunterladen",
+        titel: "Rohstoffprüfung (Wareneingang Kosmetik)",
+        kurz: "Vier unbeschriftete Flüssigkeiten (Paraffinöl, Ethanol, Pentan-1-ol, Glycerin) eigenständig über Löslichkeit und Dichte identifizieren (RISU-konform ohne Heptan).",
+        lehrplan: "EF: Organische Chemie / zwischenmolekulare Wechselwirkungen (Hydrophilie, Lipophilie, Wasserstoffbrücken, Van-der-Waals-Kräfte).",
+        aufgabe: "Wissenschaftspropädeutische Wareneingangsprüfung: Planung eines eigenen Trenn-/Nachweisschemas mit Wasser, Tinte, Speiseöl und Mischversuchen untereinander.",
+        ablauf: "90 Min. unter Aufsicht im Fachraum (Planung, Durchführung, Auswertung & Sicherheitsprotokoll). 100 % KI-sicher.",
+        bewertung: "Kriteriengeleitete Bewertung von Planungslogik, sauberer Laborpraxis, Beobachtung und Struktur-Eigenschafts-Deutung."
+      },
+      {
+        id: "praxis-geschlossen",
+        spalte: "praxis",
+        zeile: "geschlossen",
+        jg: "Q1",
+        quelleTyp: "link",
+        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
+        actionLabel: "↗ Zur Standardsicherung NRW",
+        titel: "Säure-Base-Titration (Abwasseranalyse)",
+        kurz: "Standardisierte Maßanalyse einer unbekannten Natronlauge-Probe mit Maßlösung und Indikator inkl. Konzentrationsberechnung und Fehleranalyse.",
+        lehrplan: "Q1: Säuren, Basen und analytische Verfahren – Protolysegleichgewichte, Maßanalyse und Stöchiometrie.",
+        aufgabe: "Vorgegebene Titrationsvorschrift präzise durchführen, Äquivalenzpunkt sicher bestimmen, Stoffmengenkonzentration berechnen und Messfehler diskutieren.",
+        ablauf: "90 Min. praktische Prüfung unter Aufsicht im Labor (inkl. Auswertung und Fehlerdiskussion).",
+        bewertung: "Bewertung von Experimentiertechnik (Bürette, Umschlagpunkt), rechnerischer Auswertung und fachsprachlicher Fehleranalyse."
+      },
+      {
+        id: "hybrid-offen",
+        spalte: "hybrid",
+        zeile: "offen",
+        jg: "Q1",
+        quelleTyp: "link",
+        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
+        actionLabel: "↗ Zur Standardsicherung NRW",
+        titel: "Galvanische Zelle / Voltasäule optimieren",
+        kurz: "Eigenständiger Bau und Optimierung einer leistungsfähigen galvanischen Zelle (Reihenschaltung, Elektrodenwahl) mit anschließendem Kurzvortrag.",
+        lehrplan: "Q1: Elektrochemie – Galvanische Zellen, Spannungsreihe, Innenwiderstand und Energieumwandlung.",
+        aufgabe: "Offene Entwicklungsaufgabe: Mit vorgegebenem Materialpaket eine möglichst hohe bzw. laststabile Spannung erzeugen und die Optimierungsschritte präsentieren.",
+        ablauf: "Erarbeitung im Fachraum unter Aufsicht + 10 Min. Vortrag & Fachgespräch am selbst gebauten Funktionsmodell.",
+        bewertung: "50 % Produkt & Fachvortrag (Optimierungsweg, Elektrochemie) + 50 % vertiefendes Fachgespräch (analog 5. Abiturfach)."
+      },
+      {
+        id: "hybrid-geschlossen",
+        spalte: "hybrid",
+        zeile: "geschlossen",
+        jg: "Q1",
+        quelleTyp: "file",
+        url: "./materialien/GKL_Chemie_Q1_Redox_Flow_Kompakt_90_10_Min-v3.docx",
+        actionLabel: "⬇️ Komplettpaket (.docx) herunterladen",
+        titel: "All-Iron-Redox-Flow-Zelle im Tontopf",
+        kurz: "Kompakt-Hybrid (90+10 Min.): Fokusfrage zur Spannungskonstanz unter Last (Solarmotor) bei fortlaufendem Katholytaustausch per Spritze + Fachgespräch.",
+        lehrplan: "Q1: Elektrochemie – Galvanische Zellen, Standardpotenziale (ΔE° = +1,21 V), Nernst-Prinzip, moderne Energiespeicher.",
+        aufgabe: "Fragestellung & Hypothese selbst formulieren, Tontopf-Zelle nach Schaltskizze aufbauen, U(t) unter Last messen, Teilgleichungen vervollständigen und Vor-/Nachteile ableiten.",
+        ablauf: "90 Min. Erarbeitung unter Aufsicht (Experiment, Protokoll, Infotext, Stichwortkarten) + 5 Min. Vortrag & 5 Min. Fachgespräch.",
+        bewertung: "Analog mündliche Abiturprüfung (APO-GOSt NRW): 50 % Vortrag + 50 % Fachgespräch mit Ankerpunkten „gut (11 P.)“ / „ausreichend (05 P.)“."
+      },
+      {
+        id: "vortrag-offen",
+        spalte: "vortrag",
+        zeile: "offen",
+        jg: "Q2",
+        quelleTyp: "link",
+        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
+        actionLabel: "↗ Zur Standardsicherung NRW",
+        titel: "PFAS – Ewigkeitschemikalien bewerten",
+        kurz: "Offene Recherche- und Bewertungsaufgabe zu Struktur, Stabilität, Umweltproblematik und Regulierung per- und polyfluorierter Alkylverbindungen.",
+        lehrplan: "Q2: Organische Produkte / Werkstoffe und Nachhaltigkeit – Struktur-Eigenschafts-Beziehungen, Bewertungskompetenz.",
+        aufgabe: "Eigenständige Schwerpunktsetzung auf eine Anwendungsgruppe, fachchemische Erklärung der C–F-Bindungsstabilität und kriteriengeleitete Risikoabwägung.",
+        ablauf: "Vorbereitete Erstellung der Vortragsgrundlage + verbindlicher freier Fachvortrag und vertiefendes Fachgespräch (Eigenständigkeits-Check).",
+        bewertung: "50 % Fachvortrag (Fachlichkeit, Struktur, Bewertungskriterien) + 50 % Fachgespräch (Transfer & Eigenständigkeit)."
+      },
+      {
+        id: "vortrag-geschlossen",
+        spalte: "vortrag",
+        zeile: "geschlossen",
+        jg: "Q2",
+        quelleTyp: "link",
+        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
+        actionLabel: "↗ Zur Standardsicherung NRW",
+        titel: "Biokunststoff PLA im Vergleich",
+        kurz: "Materialgebundener Fachvortrag zu Synthese (Polykondensation), Abbaubarkeit und Ökobilanz von Polymilchsäure (PLA) anhand vorgegebener Dossiers.",
+        lehrplan: "Q2: Makromolekulare Chemie – Polykondensation, Hydrolyse, Kunststoffe und Kreislaufwirtschaft.",
+        aufgabe: "Auswertung eines geschlossenen Materialpakets (Datenblätter, Reaktionsschemata) mit gezielten Leitfragen für Vortrag und Fachgespräch.",
+        ablauf: "90 Min. materialgebundene Vorbereitung unter Aufsicht (ohne Internet/KI) + 10 Min. Vortrag & Fachgespräch.",
+        bewertung: "50 % Fachvortrag + 50 % Fachgespräch analog zur mündlichen Abiturprüfung (0–15 Punkte)."
+      }
+    ];
+
+    // Matrix rendern
+    function renderMatrix() {
+      AUFGABEN.forEach(a => {
+        const cell = document.getElementById(`cell-${a.spalte}-${a.zeile}`);
+        if (!cell) return;
+        const isFile = a.quelleTyp === "file";
+        const badgeHtml = isFile
+          ? `<span class="badge badge-file">📄 Eigene Datei</span>`
+          : `<span class="badge badge-link">↗ Standardsicherung</span>`;
+
+        cell.innerHTML = `
+          <div class="card ${a.spalte}" data-id="${a.id}" data-type="${a.quelleTyp}" tabindex="0" role="button">
+            <div>
+              <div class="card-meta">
+                <span class="badge badge-jg">${a.jg}</span>
+                ${badgeHtml}
+              </div>
+              <h3>${a.titel}</h3>
+              <p>${a.kurz}</p>
+            </div>
+            <div class="card-actions">
+              <span>Details ansehen →</span>
+              <a class="direct-link" href="${a.url}" ${isFile ? "download" : 'target="_blank" rel="noopener"'} onclick="event.stopPropagation()">
+                ${isFile ? "Download" : "Link ↗"}
+              </a>
+            </div>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    // Modal öffnen
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalBox = document.getElementById("modalBox");
+
+    function openModal(id) {
+      const a = AUFGABEN.find(x => x.id === id);
+      if (!a) return;
+      modalBox.className = `modal ${a.spalte}`;
+      const isFile = a.quelleTyp === "file";
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="badge badge-jg">${a.jg}</span>
+        <span class="badge ${isFile ? "badge-file" : "badge-link"}">${isFile ? "Eigene Datei (.docx)" : "Standardsicherung NRW ↗"}</span>
+      `;
+      document.getElementById("modalTitle").textContent = a.titel;
+      document.getElementById("mLehrplan").textContent = a.lehrplan;
+      document.getElementById("mAufgabe").textContent = a.aufgabe;
+      document.getElementById("mAblauf").textContent = a.ablauf;
+      document.getElementById("mBewertung").textContent = a.bewertung;
+      document.getElementById("mSourceHint").innerHTML = isFile
+        ? `Dateipfad im Repository: <code>${a.url}</code>`
+        : `Externe Verlinkung zur Standardsicherung NRW`;
+
+      const btn = document.getElementById("mActionBtn");
+      btn.href = a.url;
+      btn.textContent = a.actionLabel;
+      if (isFile) {
+        btn.setAttribute("download", "");
+        btn.removeAttribute("target");
+      } else {
+        btn.removeAttribute("download");
+        btn.setAttribute("target", "_blank");
+      }
+
+      backdrop.classList.add("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => backdrop.classList.remove("open"));
+    backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") backdrop.classList.remove("open"); });
+
+    // Filter
+    document.querySelectorAll(".toolbar .btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toolbar .btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach(c => {
+          c.classList.toggle("dimmed", f !== "all" && c.dataset.type !== f);
+        });
+      });
+    });
+
+    renderMatrix();
+  </script>
+</body>
+</html>

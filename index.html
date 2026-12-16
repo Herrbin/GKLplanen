@@ -16,19 +16,16 @@
       --praxis-bg: #ecfdf5;
       --praxis-border: #10b981;
       --praxis-head: #047857;
-      --praxis-badge: #d1fae5;
 
       /* Spalte 2: Hybrid (Indigo) */
       --hybrid-bg: #eef2ff;
       --hybrid-border: #6366f1;
       --hybrid-head: #4338ca;
-      --hybrid-badge: #e0e7ff;
 
       /* Spalte 3: Vortrag & Fachgespräch (Bernstein) */
       --vortrag-bg: #fffbeb;
       --vortrag-border: #f59e0b;
       --vortrag-head: #b45309;
-      --vortrag-badge: #fef3c7;
     }
 
     * { box-sizing: border-box; }
@@ -106,7 +103,7 @@
     .btn-primary { background: #0f172a; color: #fff; border-color: #0f172a; }
     .btn-primary:hover { background: #1e293b; }
 
-    /* Matrix Wrapper (keeps 2D structure intact) */
+    /* Matrix Wrapper (hält die 2D-Struktur stabil) */
     .matrix-scroll {
       overflow-x: auto;
       background: var(--surface);
@@ -344,12 +341,12 @@
       <div>
         <div class="kicker">Fortbildung Chemie · Gymnasiale Oberstufe NRW (KLP ab EF 2027/28)</div>
         <h1>Konstruktionsmodell: Gleichwertige komplexe Leistungsnachweise (GKL)</h1>
-        <p class="subtitle">Zweidimensionale Aufgaben-Matrix (Format × Öffnungsgrad) · Klick auf eine Kachel öffnet Details & Material-Download / Link.</p>
+        <p class="subtitle">Zweidimensionale Aufgaben-Matrix (Format × Öffnungsgrad) · Klick auf eine Kachel öffnet Details &amp; Material-Download / Link.</p>
       </div>
       <div class="toolbar">
         <button class="btn active" data-filter="all">Alle (6)</button>
-        <button class="btn" data-filter="file">Eigene Dateien (.docx)</button>
-        <button class="btn" data-filter="link">Standardsicherung NRW ↗</button>
+        <button class="btn" data-filter="file">Eigene Dateien (4)</button>
+        <button class="btn" data-filter="link">Standardsicherung NRW ↗ (2)</button>
         <button class="btn btn-primary" onclick="window.print()">🖨️ Übersicht drucken</button>
       </div>
     </header>
@@ -444,7 +441,7 @@
 
   <script>
     // =========================================================================
-    // ZENTRALE KONFIGURATION: Hier einfach Dateinamen oder Links austauschen!
+    // ZENTRALE KONFIGURATION: Hier Dateinamen oder Links anpassen!
     // =========================================================================
     const AUFGABEN = [
       {
@@ -452,7 +449,7 @@
         spalte: "praxis",
         zeile: "offen",
         jg: "EF / Q1",
-        quelleTyp: "file", // "file" = eigene Datei im Ordner materialien/, "link" = externer Link
+        quelleTyp: "file",
         url: "./materialien/GKL_EF_Rohstoffpruefung_Kosmetik.docx",
         actionLabel: "⬇️ Aufgabenpaket (.docx) herunterladen",
         titel: "Rohstoffprüfung (Wareneingang Kosmetik)",
@@ -468,8 +465,8 @@
         zeile: "geschlossen",
         jg: "Q1",
         quelleTyp: "link",
-        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
-        actionLabel: "↗ Zur Standardsicherung NRW",
+        url: "https://lehrplannavigator.nrw.de/system/files/media/document/file/gost_ch_gkl_1a_2026_10_28.docx",
+        actionLabel: "↗ Aufgabe beim Lehrplannavigator NRW öffnen",
         titel: "Säure-Base-Titration (Abwasseranalyse)",
         kurz: "Standardisierte Maßanalyse einer unbekannten Natronlauge-Probe mit Maßlösung und Indikator inkl. Konzentrationsberechnung und Fehleranalyse.",
         lehrplan: "Q1: Säuren, Basen und analytische Verfahren – Protolysegleichgewichte, Maßanalyse und Stöchiometrie.",
@@ -482,9 +479,9 @@
         spalte: "hybrid",
         zeile: "offen",
         jg: "Q1",
-        quelleTyp: "link",
-        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
-        actionLabel: "↗ Zur Standardsicherung NRW",
+        quelleTyp: "file",
+        url: "./materialien/GKL_Q1_Voltasaeule_Galvanische_Zelle.docx",
+        actionLabel: "⬇️ Aufgabenpaket (.docx) herunterladen",
         titel: "Galvanische Zelle / Voltasäule optimieren",
         kurz: "Eigenständiger Bau und Optimierung einer leistungsfähigen galvanischen Zelle (Reihenschaltung, Elektrodenwahl) mit anschließendem Kurzvortrag.",
         lehrplan: "Q1: Elektrochemie – Galvanische Zellen, Spannungsreihe, Innenwiderstand und Energieumwandlung.",
@@ -512,9 +509,9 @@
         spalte: "vortrag",
         zeile: "offen",
         jg: "Q2",
-        quelleTyp: "link",
-        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
-        actionLabel: "↗ Zur Standardsicherung NRW",
+        quelleTyp: "file",
+        url: "./materialien/GKL_Q2_PFAS_Bewertung.docx",
+        actionLabel: "⬇️ Aufgabenpaket (.docx) herunterladen",
         titel: "PFAS – Ewigkeitschemikalien bewerten",
         kurz: "Offene Recherche- und Bewertungsaufgabe zu Struktur, Stabilität, Umweltproblematik und Regulierung per- und polyfluorierter Alkylverbindungen.",
         lehrplan: "Q2: Organische Produkte / Werkstoffe und Nachhaltigkeit – Struktur-Eigenschafts-Beziehungen, Bewertungskompetenz.",
@@ -528,10 +525,10 @@
         zeile: "geschlossen",
         jg: "Q2",
         quelleTyp: "link",
-        url: "https://www.schulentwicklung.nrw.de/lehrplaene/lehrplannavigator-s-ii/gymnasiale-oberstufe/chemie/index.html",
-        actionLabel: "↗ Zur Standardsicherung NRW",
-        titel: "Biokunststoff PLA im Vergleich",
-        kurz: "Materialgebundener Fachvortrag zu Synthese (Polykondensation), Abbaubarkeit und Ökobilanz von Polymilchsäure (PLA) anhand vorgegebener Dossiers.",
+        url: "https://lehrplannavigator.nrw.de/system/files/media/document/file/gost_ch_gkl_2_2026_10_28.docx",
+        actionLabel: "↗ Aufgabe beim Lehrplannavigator NRW öffnen",
+        titel: "Biokunststoff PLA / Kunststoffe im Vergleich",
+        kurz: "Materialgebundener Fachvortrag zu Synthese (Polykondensation), Abbaubarkeit und Ökobilanz von Kunststoffen anhand vorgegebener Dossiers.",
         lehrplan: "Q2: Makromolekulare Chemie – Polykondensation, Hydrolyse, Kunststoffe und Kreislaufwirtschaft.",
         aufgabe: "Auswertung eines geschlossenen Materialpakets (Datenblätter, Reaktionsschemata) mit gezielten Leitfragen für Vortrag und Fachgespräch.",
         ablauf: "90 Min. materialgebundene Vorbereitung unter Aufsicht (ohne Internet/KI) + 10 Min. Vortrag & Fachgespräch.",
@@ -600,7 +597,7 @@
       document.getElementById("mBewertung").textContent = a.bewertung;
       document.getElementById("mSourceHint").innerHTML = isFile
         ? `Dateipfad im Repository: <code>${a.url}</code>`
-        : `Externe Verlinkung zur Standardsicherung NRW`;
+        : `Direktlink zum Lehrplannavigator NRW`;
 
       const btn = document.getElementById("mActionBtn");
       btn.href = a.url;
